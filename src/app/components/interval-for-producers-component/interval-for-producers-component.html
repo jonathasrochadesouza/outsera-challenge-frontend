@@ -1,45 +1,47 @@
-<h3>Producers with longest and shortest interval between wins</h3>
+<div class="card">
+  <h3>Producers with longest and shortest interval between wins</h3>
 
-<h4>Maximum</h4>
-<table>
-  <thead>
-    <tr>
+  <h4>Maximum</h4>
+  <table>
+    <thead>
+      <tr>
         <th>Producer</th>
         <th>Interval</th>
         <th>Previous Year</th>
         <th>Following Year</th>
       </tr>
-  </thead>
-  <tbody>
-    @for (item of intervals?.max; track item.producer) {
-      <tr>
-        <td>{{ item.producer }}</td>
-        <td>{{ item.interval }}</td>
-        <td>{{ item.previousWin }}</td>
-        <td>{{ item.followingWin }}</td>
-      </tr>
-    }
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      @for (item of intervals?.max; track item.producer) {
+        <tr>
+          <td>{{ item.producer }}</td>
+          <td>{{ item.interval }}</td>
+          <td>{{ item.previousWin }}</td>
+          <td>{{ item.followingWin }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
 
-<h4>Minimum</h4>
-<table>
-  <thead>
-    <tr>
+  <h4>Minimum</h4>
+  <table>
+    <thead>
+      <tr>
         <th>Producer</th>
         <th>Interval</th>
         <th>Previous Year</th>
         <th>Following Year</th>
       </tr>
-  </thead>
-  <tbody>
-    @for (item of intervals?.min; track item.producer) {
-      <tr>
-        <td>{{ item.producer }}</td>
-        <td>{{ item.interval }}</td>
-        <td>{{ item.previousWin }}</td>
-        <td>{{ item.followingWin }}</td>
-      </tr>
-    }
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      @for (item of intervals?.min; track item.producer) {
+        <tr>
+          <td>{{ item.producer }}</td>
+          <td>{{ item.interval }}</td>
+          <td>{{ item.previousWin }}</td>
+          <td>{{ item.followingWin }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

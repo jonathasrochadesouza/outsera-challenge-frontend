@@ -1,21 +1,21 @@
-<h3>Top 3 studios with most wins</h3>
+<div class="card">
+  <h3>Top 3 studios with most wins</h3>
 
-<table>
-
-  <thead>
-    <tr>
+  <table>
+    <thead>
+      <tr>
         <th>Name</th>
         <th>Win Count</th>
       </tr>
-  </thead>
+    </thead>
 
-  <tbody>
-    @for (item of studios; track item.name) {
-      <tr>
-        <td>{{ item.name }}</td>
-        <td>{{ item.winCount }}</td>
-      </tr>
-    }
-  </tbody>
-
-</table>
+    <tbody>
+      @for (item of studios; track item.name) {
+        <tr>
+          <td>{{ item.name }}</td>
+          <td>{{ item.winCount }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

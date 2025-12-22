@@ -39,11 +39,11 @@ describe('MovieService', () => {
       size: 10,
     };
 
-    service.getMovies().subscribe((res) => {
+    service.getMovies(0, 10).subscribe((res) => {
       expect(res).toEqual(mockResponse);
     });
 
-    const req = httpMock.expectOne(`${environment.apiUrl}/movies`);
+    const req = httpMock.expectOne(`${environment.apiUrl}/movies?page=0&size=10`);
     expect(req.request.method).toBe('GET');
 
     req.flush(mockResponse);

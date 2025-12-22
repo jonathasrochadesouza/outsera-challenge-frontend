@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 
 import { StudiosWinCountService } from '../../services/studios-win-count-service';
 import { Studios } from '../../models/studios';
@@ -13,12 +13,14 @@ export class StudiosWinCountComponent implements OnInit {
   public studios: Studios[] | undefined;
 
   constructor(
-    private service: StudiosWinCountService
+    private service: StudiosWinCountService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
     this.service.getStudiosWinCount().subscribe((res) => {
       this.studios = res.studios.slice(0, 3);
+      this.cdr.detectChanges();
     });
   }
 

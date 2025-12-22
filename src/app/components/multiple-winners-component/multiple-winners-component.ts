@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 
 import { MultipleWinnersService } from '../../services/multiple-winners-service';
 import { MultipleWinnersResponse } from '../../models/multiple-winners';
@@ -13,12 +13,14 @@ export class MultipleWinnersComponent implements OnInit {
   public winners: MultipleWinnersResponse | undefined;
 
   constructor(
-    private service: MultipleWinnersService
+    private service: MultipleWinnersService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
     this.service.getMultipleWinners().subscribe((res) => {
       this.winners = res;
+      this.cdr.detectChanges();
     });
   }
 

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 
 import { IntervalForProducersService } from '../../services/interval-for-producers-service';
 import { IntervalForProducersResponse } from '../../models/interval-for-producers';
@@ -13,12 +13,14 @@ export class IntervalForProducersComponent implements OnInit {
   public intervals: IntervalForProducersResponse | undefined;
 
   constructor(
-    private service: IntervalForProducersService
+    private service: IntervalForProducersService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
     this.service.getIntervalForProducers().subscribe((res) => {
       this.intervals = res;
+      this.cdr.detectChanges();
     });
   }
 

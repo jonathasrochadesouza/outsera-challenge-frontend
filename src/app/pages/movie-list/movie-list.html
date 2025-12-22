@@ -1,52 +1,51 @@
-<h3>List movies</h3>
+<div class="card">
+  <h3>List movies</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Year</th>
-      <th>Title</th>
-      <th>Winner?</th>
-    </tr>
-
-    <tr>
-      <th></th>
-
-      <th>
-        <input type="number" #yearInput />
-        <button (click)="findByYear(+yearInput.value)">Search</button>
-      </th>
-
-      <th></th>
-
-      <th>
-        <select #winnerSelect (change)="findByWinner(winnerSelect.value)">
-          <option value="ALL">Yes/No</option>
-          <option value="YES">Yes</option>
-          <option value="NO">No</option>
-        </select>
-      </th>
-    </tr>
-  </thead>
-
-  <tbody>
-    @for (item of movies?.content; track item.id) {
+  <table>
+    <thead>
       <tr>
-        <td>{{ item.id }}</td>
-        <td>{{ item.year }}</td>
-        <td>{{ item.title }}</td>
-        <td>{{ item.winner }}</td>
+        <th>ID</th>
+        <th>Year</th>
+        <th>Title</th>
+        <th>Winner?</th>
       </tr>
-    }
-  </tbody>
-</table>
 
-<div class="pagination">
-  <button (click)="previousPage()" [disabled]="currentPage === 0">
-    Previous
-  </button>
-  <span>Page {{ currentPage + 1 }} of {{ movies?.totalPages }}</span>
-  <button (click)="nextPage()" [disabled]="currentPage + 1 >= (movies?.totalPages ?? 0)">
-    Next
-  </button>
+      <tr>
+        <th></th>
+        <th>
+          <input type="number" #yearInput />
+          <button (click)="findByYear(+yearInput.value)">Search</button>
+        </th>
+        <th></th>
+        <th>
+          <select #winnerSelect (change)="findByWinner(winnerSelect.value)">
+            <option value="ALL">Yes/No</option>
+            <option value="YES">Yes</option>
+            <option value="NO">No</option>
+          </select>
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (item of movies?.content; track item.id) {
+        <tr>
+          <td>{{ item.id }}</td>
+          <td>{{ item.year }}</td>
+          <td>{{ item.title }}</td>
+          <td>{{ item.winner ? 'Yes' : 'No' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <button (click)="previousPage()" [disabled]="currentPage === 0">
+      Previous
+    </button>
+    <span>Page {{ currentPage + 1 }} of {{ movies?.totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage + 1 >= (movies?.totalPages ?? 0)">
+      Next
+    </button>
+  </div>
 </div>
