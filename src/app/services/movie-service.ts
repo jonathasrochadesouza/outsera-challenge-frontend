@@ -17,17 +17,17 @@ export class MovieService {
     year?: number,
     winner?: string,
   ) {
-    let params: any = {
+    let params: Record<string, string> = {
       page: page.toString(),
       size: size.toString(),
     };
 
     if (year) {
-      params.year = year.toString();
+      params['year'] = year.toString();
     }
 
     if (winner && winner !== 'ALL') {
-      params.winner = winner === 'YES' ? 'true' : 'false';
+      params['winner'] = winner === 'YES' ? 'true' : 'false';
     }
 
     return this.http.get<MoviePageable>(`${this.apiUrl}/movies`, { params });
