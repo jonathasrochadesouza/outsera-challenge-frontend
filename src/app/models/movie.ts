@@ -7,7 +7,7 @@ export interface Movie {
   winner: boolean;
 }
 
-export interface MoviePage {
+export interface MoviePageable {
   content: Movie[];
   totalElements: number;
   totalPages: number;

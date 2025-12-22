@@ -1,0 +1,21 @@
+<h3>List years with multiple winners</h3>
+
+<table>
+
+  <thead>
+    <tr>
+        <th>Year</th>
+        <th>Win Count</th>
+      </tr>
+  </thead>
+
+  <tbody>
+    @for (item of winners?.years; track item.year) {
+      <tr>
+        <td>{{ item.year }}</td>
+        <td>{{ item.winnerCount }}</td>
+      </tr>
+    }
+  </tbody>
+
+</table>

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Movie, MoviePage } from '../models/movie';
+import { HttpClient } from '@angular/common/http';
 import { environment } from '../environment';
+import { Movie } from '../models/movie';
 
 @Injectable({
   providedIn: 'root',
@@ -12,7 +12,7 @@ export class WinnersByYearService {
   constructor(private http: HttpClient) {}
 
   getWinnersByYear(year: number) {
-    return this.http.get<MoviePage>(`${this.apiUrl}/movies/winnersByYear`, {
+    return this.http.get<Movie[]>(`${this.apiUrl}/movies/winnersByYear`, {
       params: { year: year.toString() },
     });
   }

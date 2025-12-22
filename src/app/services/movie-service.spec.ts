@@ -4,7 +4,7 @@ import { provideHttpClientTesting, HttpTestingController } from '@angular/common
 import { provideHttpClient } from '@angular/common/http';
 import { MovieService } from './movie-service';
 import { environment } from '../environment';
-import { MoviePage } from '../models/movie';
+import { MoviePageable } from '../models/movie';
 
 describe('MovieService', () => {
   let service: MovieService;
@@ -31,7 +31,7 @@ describe('MovieService', () => {
   });
 
   it('should call GET /movies', () => {
-    const mockResponse: MoviePage = {
+    const mockResponse: MoviePageable = {
       content: [],
       totalElements: 101,
       totalPages: 11,

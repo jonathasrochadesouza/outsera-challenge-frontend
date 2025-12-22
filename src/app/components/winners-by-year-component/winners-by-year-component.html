@@ -1,0 +1,23 @@
+<h3>List movie winners by year</h3>
+
+<input type="number" #yearInput />
+<button (click)="buscar(+yearInput.value)">Search</button>
+
+<table>
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Year</th>
+      <th>Title</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (item of movies; track item.id) {
+      <tr>
+        <td>{{ item.id }}</td>
+        <td>{{ item.year }}</td>
+        <td>{{ item.title }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
